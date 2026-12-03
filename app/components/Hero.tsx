@@ -1,62 +1,130 @@
-"use client"
+"use client";
 
-import { motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
-import { LazyVideo } from './LazyMedia';
+import { motion } from "framer-motion";
+import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
+import { LazyVideo } from "./LazyMedia";
+
+const SPECIALTIES = [
+  "Private Dining",
+  "Weddings & Celebrations",
+  "Corporate Galas",
+  "Bespoke Grazing Tables",
+  "Cocktail Soirées",
+  "Available Nationwide",
+];
 
 export default function Hero() {
-  const scrollToAbout = () => {
-    document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollTo = (id: string) => {
+    document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section id="hero" className="relative h-screen overflow-hidden bg-center bg-no-repeat bg-cover background-image">
-      {/* Video Background */}
+    <section
+      id="hero"
+      className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-background"
+    >
+      {/* Cinematic Background Video + Layered Vignette */}
       <div className="absolute inset-0">
         <LazyVideo
           src="https://videos.pexels.com/video-files/3298572/3298572-uhd_2560_1440_30fps.mp4"
-          className="w-full h-full"
+          className="w-full h-full opacity-55 scale-105"
           poster=""
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/40 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/55 to-background" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(220,161,146,0.12)_0%,transparent_65%)]" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center">
+      {/* Top Spacer for Fixed Navbar */}
+      <div className="h-24" />
+
+      {/* Center Editorial Content */}
+      <div className="relative z-10 max-w-5xl mx-auto px-6 py-16 text-center flex flex-col items-center">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass mb-8"
         >
-          <p className="font-body text-sm tracking-[0.4em] text-muted-foreground uppercase mb-6">
-            Private Catering & Events
-          </p>
-          <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl font-semibold text-primary leading-[0.95] mb-6">
-            Curated
-            <br />
-            <span className="italic font-normal">Experiences</span>
-          </h1>
-          <p className="font-body text-base sm:text-lg text-muted-foreground max-w-md mx-auto leading-relaxed mb-10">
-            A world-class chef bringing unforgettable culinary 
-            moments to your most important occasions.
-          </p>
-          <button
-            onClick={scrollToAbout}
-            className="font-body text-sm tracking-[0.15em] uppercase px-10 py-3.5 glass rounded-full text-primary hover:bg-white/10 transition-all duration-300"
-          >
-            Discover More
-          </button>
+          <Sparkles size={13} className="text-primary" />
+          <span className="font-body text-[11px] tracking-[0.28em] text-foreground/85 uppercase">
+            Mpumalanga · Available Nationwide
+          </span>
         </motion.div>
 
-        {/* Scroll indicator */}
-        <motion.button
-          onClick={scrollToAbout}
-          className="absolute bottom-10 text-muted-foreground"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+        <motion.h1
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="font-display text-5xl sm:text-7xl lg:text-[5.5rem] font-medium text-foreground leading-[0.96] tracking-tight mb-7"
         >
-          <ChevronDown size={24} />
-        </motion.button>
+          Curated Culinary
+          <br />
+          <span className="italic font-normal rose-gold-text">Experiences</span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="font-body text-base sm:text-lg text-foreground/70 max-w-xl mx-auto leading-relaxed mb-11"
+        >
+          Bespoke private dining, unforgettable weddings, and elevated corporate
+          catering crafted with artistry and warmth by Chef Nompumelelo Manana.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
+        >
+          <button
+            onClick={() => scrollTo("#contact")}
+            className="w-full sm:w-auto group inline-flex items-center justify-center gap-2.5 font-body text-xs font-semibold tracking-[0.2em] uppercase px-9 py-4 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_32px_rgba(220,161,146,0.28)] hover:shadow-[0_0_44px_rgba(220,161,146,0.45)] transition-all duration-300 cursor-pointer"
+          >
+            <span>Reserve Your Date</span>
+            <ArrowRight
+              size={15}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </button>
+
+          <button
+            onClick={() => scrollTo("#services")}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-body text-xs font-medium tracking-[0.2em] uppercase px-9 py-4 rounded-full glass text-foreground hover:border-primary/40 hover:bg-white/[0.06] transition-all duration-300 cursor-pointer"
+          >
+            Explore Services
+          </button>
+        </motion.div>
+      </div>
+
+      {/* Bottom Scroll Cue + Editorial Specialty Ribbon */}
+      <div className="relative z-10 w-full">
+        <div className="flex justify-center mb-6">
+          <motion.button
+            onClick={() => scrollTo("#about")}
+            aria-label="Scroll to Our Story"
+            className="text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+            animate={{ y: [0, 7, 0] }}
+            transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
+          >
+            <ChevronDown size={22} />
+          </motion.button>
+        </div>
+
+        <div className="border-y border-white/[0.06] bg-background/60 backdrop-blur-md py-4 overflow-hidden">
+          <div className="flex w-max animate-marquee">
+            {[...SPECIALTIES, ...SPECIALTIES].map((item, idx) => (
+              <div
+                key={idx}
+                className="flex items-center gap-8 px-6 font-body text-[11px] tracking-[0.28em] uppercase text-muted-foreground whitespace-nowrap"
+              >
+                <span>{item}</span>
+                <span className="text-primary/60 text-xs">✦</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
