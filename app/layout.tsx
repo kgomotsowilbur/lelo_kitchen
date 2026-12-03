@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://lelo-kitchen.vercel.app"),
   title: "Lelo & Co. | Bespoke Private Catering & Culinary Experiences",
   description:
-    "Led by Chef Nompumelelo Manana in Mpumalanga and available nationwide across South Africa. Bespoke private dining, weddings, corporate galas, and curated culinary moments.",
+    "Led by Chef Nompumelelo Angela Manana (QCTO Occupational Chef — Level 5) in Dinwiddie, Germiston, Gauteng. Hot kitchen, cold kitchen, patisserie, banqueting, and bespoke private catering.",
   openGraph: {
     title: "Lelo & Co. | Bespoke Private Catering & Culinary Experiences",
     description:
-      "A world-class culinary studio bringing unforgettable bespoke dining moments to your most important occasions across South Africa.",
+      "Craft, precision, and contemporary plating across kitchen & patisserie — bespoke private dining, banqueting, and catering across Gauteng and South Africa.",
     url: "https://lelo-kitchen.vercel.app",
     images: [
       {

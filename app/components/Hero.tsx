@@ -2,15 +2,14 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
-import { LazyVideo } from "./LazyMedia";
 
 const SPECIALTIES = [
-  "Private Dining",
-  "Weddings & Celebrations",
-  "Corporate Galas",
-  "Bespoke Grazing Tables",
-  "Cocktail Soirées",
-  "Available Nationwide",
+  "Hot Kitchen & Signature Mains",
+  "Seafood & Bisques",
+  "Cold Kitchen & Banqueting",
+  "Patisserie & Artisan Bakery",
+  "Private Dining & Events",
+  "Gauteng · Mpumalanga · Nationwide",
 ];
 
 export default function Hero() {
@@ -23,15 +22,15 @@ export default function Hero() {
       id="hero"
       className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-background"
     >
-      {/* Cinematic Background Video + Layered Vignette */}
+      {/* Real Signature Dish Atmospheric Backdrop */}
       <div className="absolute inset-0">
-        <LazyVideo
-          src="https://videos.pexels.com/video-files/3298572/3298572-uhd_2560_1440_30fps.mp4"
-          className="w-full h-full opacity-55 scale-105"
-          poster=""
+        <img
+          src="/dishes/panna-cotta.jpg"
+          alt="Berry Compote Panna Cotta with spun caramel sugar by Chef Nompumelelo Angela Manana"
+          className="w-full h-full object-cover object-center opacity-35 scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/55 to-background" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(220,161,146,0.12)_0%,transparent_65%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/65 to-background" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(220,161,146,0.14)_0%,transparent_65%)]" />
       </div>
 
       {/* Top Spacer for Fixed Navbar */}
@@ -46,8 +45,8 @@ export default function Hero() {
           className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass mb-8"
         >
           <Sparkles size={13} className="text-primary" />
-          <span className="font-body text-[11px] tracking-[0.28em] text-foreground/85 uppercase">
-            Mpumalanga · Available Nationwide
+          <span className="font-body text-[11px] tracking-[0.26em] text-foreground/85 uppercase">
+            Germiston, Gauteng · Available Nationwide
           </span>
         </motion.div>
 
@@ -66,10 +65,10 @@ export default function Hero() {
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="font-body text-base sm:text-lg text-foreground/70 max-w-xl mx-auto leading-relaxed mb-11"
+          className="font-body text-base sm:text-lg text-foreground/75 max-w-xl mx-auto leading-relaxed mb-11"
         >
-          Bespoke private dining, unforgettable weddings, and elevated corporate
-          catering crafted with artistry and warmth by Chef Nompumelelo Manana.
+          Craft, precision, and contemporary plating across hot kitchen, cold
+          banqueting, and patisserie — led by Chef Nompumelelo Angela Manana.
         </motion.p>
 
         <motion.div
@@ -90,10 +89,10 @@ export default function Hero() {
           </button>
 
           <button
-            onClick={() => scrollTo("#services")}
+            onClick={() => scrollTo("#gallery")}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-body text-xs font-medium tracking-[0.2em] uppercase px-9 py-4 rounded-full glass text-foreground hover:border-primary/40 hover:bg-white/[0.06] transition-all duration-300 cursor-pointer"
           >
-            Explore Services
+            View Culinary Portfolio
           </button>
         </motion.div>
       </div>

@@ -13,7 +13,6 @@ import {
   Users,
 } from "lucide-react";
 import { toast } from "sonner";
-import { LazyVideo } from "./LazyMedia";
 
 const EVENT_TYPES = [
   "Private Dining",
@@ -91,15 +90,16 @@ export default function Contact() {
 
   return (
     <section id="contact" className="relative py-28 lg:py-36 overflow-hidden">
-      {/* Subtle Ambient Video Backdrop */}
-      <div className="absolute inset-0 opacity-20">
-        <LazyVideo
-          src="https://videos.pexels.com/video-files/3195394/3195394-uhd_2560_1440_25fps.mp4"
-          className="w-full h-full"
-          poster=""
+      {/* Subtle Real Culinary Backdrop */}
+      <div className="absolute inset-0 opacity-15">
+        <img
+          src="/dishes/queen-prawns.jpg"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover object-center"
         />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background/90 to-background" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-background/92 to-background" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-12 gap-14 lg:gap-16 items-start">
@@ -137,10 +137,10 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="font-body text-sm font-medium text-foreground">
-                    Kinross, Mpumalanga
+                    Dinwiddie, Germiston · Gauteng
                   </p>
                   <p className="font-body text-xs text-muted-foreground">
-                    Available Nationwide across South Africa
+                    Serving Gauteng, Mpumalanga &amp; Nationwide
                   </p>
                 </div>
               </div>

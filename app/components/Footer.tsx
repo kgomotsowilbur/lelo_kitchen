@@ -34,9 +34,9 @@ export default function Footer() {
               />
             </button>
             <p className="font-body text-sm text-muted-foreground max-w-sm leading-relaxed">
-              Bespoke private catering and luxury culinary experiences led by Chef
-              Nompumelelo Manana. Crafted with passion in Mpumalanga, served
-              nationwide.
+              Bespoke private catering, banqueting, and patisserie led by Chef
+              Nompumelelo Angela Manana. Based in Dinwiddie, Germiston (Gauteng),
+              serving Gauteng, Mpumalanga, and nationwide.
             </p>
           </div>
 
@@ -67,7 +67,7 @@ export default function Footer() {
             <ul className="space-y-3 font-body text-sm text-muted-foreground">
               <li className="flex items-center gap-3">
                 <MapPin size={15} className="text-primary shrink-0" />
-                <span>Kinross, Mpumalanga · Available Nationwide</span>
+                <span>Dinwiddie, Germiston · Gauteng &amp; Nationwide</span>
               </li>
               <li>
                 <a

@@ -9,9 +9,9 @@ interface AboutProps {
 }
 
 const HIGHLIGHTS = [
-  { value: "100%", label: "Bespoke Menus" },
-  { value: "10 – 500+", label: "Guest Capacity" },
-  { value: "Nationwide", label: "Across South Africa" },
+  { value: "3+ Years", label: "Professional Kitchen Training" },
+  { value: "Level 5", label: "QCTO Occupational Chef" },
+  { value: "5 Sections", label: "Hot, Cold, Pastry, Bakery & Banqueting" },
 ];
 
 export default function About({ heroImage, eventImage }: AboutProps) {
@@ -38,24 +38,27 @@ export default function About({ heroImage, eventImage }: AboutProps) {
             </div>
 
             <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-medium text-foreground leading-[1.08] mb-8">
-              Where Passion
+              Where Discipline
               <br />
-              Meets <span className="italic font-normal rose-gold-text">Precision</span>
+              Meets <span className="italic font-normal rose-gold-text">Artistry</span>
             </h2>
 
             <div className="space-y-5 font-body text-base text-muted-foreground leading-relaxed">
               <p>
                 <span className="text-foreground font-medium">Lelo &amp; Co.</span>{" "}
-                was born from a singular conviction: food is the most intimate form of
-                art. We don&apos;t simply cater events — we compose multisensory dining
-                moments that linger in memory long after the final course is served.
+                is the culinary studio of{" "}
+                <span className="text-foreground">Nompumelelo Angela Manana</span> —
+                built on disciplined fundamentals gained through a three-year
+                rotational chef apprenticeship at{" "}
+                <span className="text-foreground/90">Graceland Casino</span> in
+                Secunda and commercial event catering experience at{" "}
+                <span className="text-foreground/90">Tees Cooking Addiction</span>.
               </p>
               <p>
-                From candlelit dinner parties of ten to grand celebrations of five
-                hundred, every dish is built on seasonal ingredients, refined technique,
-                and unmistakable South African warmth. Each menu begins as a
-                conversation — tailored, personal, and crafted exclusively for your
-                occasion.
+                Trained across hot kitchen, cold kitchen, pastry, bakery, and
+                banqueting, every menu combines thoughtful plating, balanced flavor,
+                strict food safety standards, and structured kitchen execution — from
+                intimate private dinners to full-scale event banqueting.
               </p>
             </div>
 
@@ -65,7 +68,7 @@ export default function About({ heroImage, eventImage }: AboutProps) {
                   <p className="font-display text-2xl sm:text-3xl font-medium text-primary">
                     {item.value}
                   </p>
-                  <p className="font-body text-xs text-muted-foreground mt-1.5 tracking-wide">
+                  <p className="font-body text-xs text-muted-foreground mt-1.5 tracking-wide leading-snug">
                     {item.label}
                   </p>
                 </div>
@@ -73,7 +76,7 @@ export default function About({ heroImage, eventImage }: AboutProps) {
             </div>
           </motion.div>
 
-          {/* Layered Image Composition */}
+          {/* Layered Real Dish Image Composition */}
           <motion.div
             initial={{ opacity: 0, y: 36 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -85,7 +88,7 @@ export default function About({ heroImage, eventImage }: AboutProps) {
               <div className="rounded-3xl p-2 glass">
                 <LazyImage
                   src={heroImage}
-                  alt="Signature fine dining presentation by Lelo & Co."
+                  alt="Berry Compote Panna Cotta & Spun Sugar by Lelo & Co."
                   className="w-full aspect-[4/5] rounded-2xl"
                 />
               </div>
@@ -94,7 +97,7 @@ export default function About({ heroImage, eventImage }: AboutProps) {
               <div className="hidden sm:block absolute -bottom-10 -left-10 w-52 md:w-60 rounded-2xl p-2 glass-strong shadow-2xl">
                 <LazyImage
                   src={eventImage}
-                  alt="Bespoke table setting and event design"
+                  alt="Herb-Crusted Rack of Lamb by Lelo & Co."
                   className="w-full aspect-square rounded-xl"
                 />
               </div>
@@ -104,10 +107,10 @@ export default function About({ heroImage, eventImage }: AboutProps) {
                 <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                 <div>
                   <p className="font-body text-[10px] tracking-[0.22em] uppercase text-muted-foreground">
-                    Crafted to Order
+                    Signature Patisserie
                   </p>
                   <p className="font-display text-sm text-foreground">
-                    Bespoke Culinary Studio
+                    Hot, Cold &amp; Pastry
                   </p>
                 </div>
               </div>
